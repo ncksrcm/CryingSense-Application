@@ -1,0 +1,86 @@
+// ============================================
+// CryingSense theme — BLUE-based ONLY (no purple). User requested:
+// Light = white page background
+// Dark  = dark gray page background (NOT dark violet)
+// ALL header title cards share one identical gradient, light + dark
+// ============================================
+
+// Primary (accent) — BLUE (not purple!) — matching header palette
+$color-primary:        #607df1;      // main brand blue (from header gradient stop 2)
+$color-primary-light:  #89CFF3;      // light accent blue
+$color-primary-dark:   #144272;      // deep navy blue
+$color-primary-soft:   rgba(96, 125, 241, 0.14);
+
+// Semantic
+$color-success: #2ea44f;
+$color-warning: #f08c00;
+$color-error:   #F53F3F;
+$color-danger:  #F53F3F;
+$color-danger-light: rgba(245, 63, 63, 0.12);
+$color-info:    $color-primary;
+
+// Blue palette neutrals (muted slate/navy)
+$blue-neutral-1: #6E7FA5;
+$blue-neutral-2: #8E9DBD;
+$blue-neutral-3: #AFBAD3;
+$blue-neutral-4: #CFD6E8;
+$blue-neutral-5: #EEF1F9;
+$blue-muted-bg: rgba(110, 127, 165, 0.18);
+
+// ================= LIGHT MODE =================
+$color-bg-page-light:      #FFFFFF;                // user: white as background
+$color-bg-card-light:      rgba(255, 255, 255, 0.28);
+$color-bg-hover-light:     rgba(255, 255, 255, 0.4);
+$color-bg-bottom-nav-light:#FFFFFF;                // solid
+
+// PINKISH BLUE-PURPLE title/header gradient — matches the Splash screen palette (user: "use splash gradient for all title cards")
+$header-gradient-light:         linear-gradient(135deg, #FFC8F2 0%, #E3B8FF 30%, #B9C6FF 68%, #D8C9FF 100%);
+$header-gradient-light-topdown: linear-gradient(180deg, #FFC8F2 0%, #E3B8FF 30%, #B9C6FF 68%, #D8C9FF 100%);
+
+// ================= DARK MODE =================
+$color-bg-page-dark:       #1a1822;                // user: DARK GRAY (not dark violet)
+$color-bg-card-dark:       rgba(30, 38, 66, 0.45);  // blue-tinted glass (not purple)
+$color-bg-hover-dark:      rgba(52, 66, 106, 0.5);
+$color-bg-bottom-nav-dark: #1E2030;                 // SOLID dark GRAY (NOT violet)
+
+// Deep violet-navy gradient — dark companion to the light pinkish-blue-purple splash palette
+$header-gradient-dark:         linear-gradient(135deg, #3A1955 0%, #3C2A70 35%, #2B2E6B 70%, #462A5E 100%);
+$header-gradient-dark-topdown: linear-gradient(180deg, #3A1955 0%, #3C2A70 35%, #2B2E6B 70%, #462A5E 100%);
+
+// ================= TEXT =================
+$color-text-light:           #243157;              // blue-slate (not purple-tinted)
+$color-text-primary-light:   #243157;
+$color-text-secondary-light: #566287;
+$color-text-tertiary-light:  #8490B3;
+$color-text-disabled-light:  #B1B9D2;
+$color-text-white-light:     #FFFFFF;
+
+$color-text-dark:            #EAF0FF;
+$color-text-primary-dark:    #EAF0FF;
+$color-text-secondary-dark:  #BAC4E0;
+$color-text-tertiary-dark:   #8A97B8;
+$color-text-disabled-dark:   #555F80;
+$color-text-white-dark:      #FFFFFF;
+
+// Borders / Dividers (blue-tinted, no purple)
+$color-border-light:  rgba(255, 255, 255, 0.45);
+$color-border-dark:   rgba(140, 160, 210, 0.22);
+$color-divider-light: rgba(120, 135, 180, 0.14);
+$color-divider-dark:  rgba(140, 160, 210, 0.14);
+
+// Class colors — ALL blue variants (purple removed, per user blue-only)
+$color-hunger:     #607df1;
+$color-belly-pain: #144272;
+$color-burp:       #00A9FF;
+$color-discomfort: #6E7FA5;
+$color-tired:      #2C74B3;
+
+// Online/Offline
+$color-online:  #2ea44f;
+$color-offline: #8490B3;
+
+// Cards shared (glass)
+$card-bg-alpha-light: rgba(255, 255, 255, 0.22);
+$card-border-light:   rgba(255, 255, 255, 0.35);
+$card-bg-alpha-dark:  rgba(30, 40, 70, 0.5);
+$card-border-dark:    rgba(140, 160, 210, 0.18);

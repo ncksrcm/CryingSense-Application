@@ -1,0 +1,97 @@
+@use '@/styles/variables.scss' as *;
+
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modalWrap {
+  width: 100%;
+  max-width: 600rpx;
+  animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal {
+  // Confirmation card MUST be SOLID/OPAQUE (NOT transparent) for readability
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx 32rpx;
+  box-shadow: 0 24rpx 80rpx rgba(30, 16, 78, 0.25), 0 4rpx 20rpx rgba(0, 0, 0, 0.12);
+  border: 1rpx solid rgba(142, 135, 165, 0.15);
+
+  &.dark {
+    background: #2A2346;
+    border: 1rpx solid rgba(150, 140, 190, 0.22);
+    box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.5), 0 4rpx 20rpx rgba(0, 0, 0, 0.3);
+  }
+}
+
+.title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20rpx;
+  font-family: 'Poppins', sans-serif;
+}
+
+.message {
+  display: block;
+  text-align: center;
+  font-size: 28rpx;
+  line-height: 1.6;
+  margin-bottom: 40rpx;
+  font-family: 'Poppins', sans-serif;
+}
+
+.btnRow {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn {
+  @include button-reset;
+  flex: 1;
+  height: 80rpx;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: $radius-button;
+  font-family: 'Poppins', sans-serif;
+  background: $color-primary;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.cancelBtn {
+  background: #E5E6EB;
+  color: #4E5969;
+}
+
+.btnDark.cancelBtn {
+  background: #2A313C;
+  color: #C9CDD4;
+}

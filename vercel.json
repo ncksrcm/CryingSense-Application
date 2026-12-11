@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "name": "cryingsense",
+  "version": 2,
+  "public": true,
+  "buildCommand": "npm run build:h5",
+  "outputDirectory": "dist",
+  "framework": null,
+  "installCommand": "npm ci --production=false",
+  "regions": [
+    "sfo1"
+  ],
+  "headers": [
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(css|js|png|jpg|jpeg|svg|webp|woff|woff2|ico)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "header", "key": "Service-Worker" }],
+      "headers": [
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/((?!static/|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}

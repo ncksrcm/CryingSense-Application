@@ -1,0 +1,79 @@
+@use '@/styles/variables.scss' as *;
+
+.headerWrapper {
+  width: 100%;
+  position: relative;
+  margin-bottom: $spacing-lg;
+}
+
+.headerCard {
+  width: 100%;
+  height: 200rpx;
+  background: $header-gradient-light;
+  border-radius: 0 0 60rpx 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding-top: 60rpx;
+  box-sizing: border-box;
+  box-shadow: 0 6rpx 24rpx rgba(195, 140, 241, 0.28);
+  border: 0;
+}
+
+.dark .headerCard {
+  background: $header-gradient-dark;
+  box-shadow: 0 6rpx 24rpx rgba(58, 25, 85, 0.55);
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.5rpx;
+}
+
+.backBtn {
+  position: absolute;
+  left: 32rpx;
+  top: 50%;
+  transform: translateY(-10rpx);
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-round;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.8;
+    transform: translateY(-10rpx) scale(0.95);
+  }
+}
+
+.backIcon {
+  width: 24rpx;
+  height: 24rpx;
+  position: relative;
+}
+
+.backArrow {
+  position: absolute;
+  left: 6rpx;
+  top: 4rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-left: 4rpx solid #fff;
+  border-bottom: 4rpx solid #fff;
+  transform: rotate(45deg);
+}
+
+.extra {
+  position: absolute;
+  right: 32rpx;
+  top: 50%;
+  transform: translateY(-10rpx);
+}

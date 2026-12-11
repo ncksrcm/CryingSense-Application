@@ -1,0 +1,251 @@
+@use '@/styles/variables.scss' as *;
+
+.wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-lg;
+  margin-bottom: 20rpx;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10rpx);
+  -webkit-backdrop-filter: blur(10rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.22);
+  border-radius: $radius-lg;
+  padding: 22rpx 24rpx;
+  position: relative;
+  z-index: 1;
+  transition: transform $transition-fast;
+}
+
+.wrapper.dark .card {
+  background: rgba(36, 29, 66, 0.22);
+  border: 1rpx solid rgba(150, 140, 190, 0.12);
+}
+
+.wrapper.unread .card {
+  box-shadow: 0 6rpx 24rpx rgba(107, 92, 231, 0.18);
+}
+
+.iconBg {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #FFFFFF;
+}
+
+.wrapper.dark .iconBg {
+  background: #FFFFFF;
+}
+
+.classIcon {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.classIconImg {
+  width: 56rpx;
+  height: 56rpx;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.iconWave {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 4rpx;
+}
+
+.wave1, .wave2, .wave3 {
+  width: 5rpx;
+  border-radius: 3rpx;
+  background: currentColor;
+}
+
+.wave1 { height: 16rpx; }
+.wave2 { height: 32rpx; }
+.wave3 { height: 22rpx; }
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.mainRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.leftInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 6rpx;
+}
+
+.className {
+  font-size: 28rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  @include text-ellipsis;
+}
+
+.unreadDot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #F76560;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.metaText {
+  display: block;
+  font-size: 22rpx;
+  font-family: 'Poppins', sans-serif;
+  @include text-ellipsis;
+  line-height: 1.4;
+}
+
+.confRight {
+  flex-shrink: 0;
+}
+
+.confPill {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  min-width: 110rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%);
+  box-shadow: 0 4rpx 14rpx rgba(108, 92, 231, 0.28);
+}
+
+.wrapper.dark .confPill {
+  background: linear-gradient(135deg, #5145D6 0%, #7B6FE6 100%);
+}
+
+.confText {
+  font-size: 24rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.5rpx;
+  white-space: nowrap;
+  color: #FFFFFF;
+}
+
+/* ================= Swipe delete reveal ================= */
+.wrapper.swipeWrap { padding-right: 180rpx; }
+.wrapper.swipeWrap .card { z-index: 2; }
+
+.deleteBtn {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 180rpx;              // WIDER than before (140→180) so it's easily visible
+  background: #F53F3F;        // SOLID red, not the $color-danger-light faded variant
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  border-radius: 0 $radius-lg $radius-lg 0;
+  z-index: 1;
+  box-shadow: inset 4rpx 0 8rpx rgba(0,0,0,0.08);
+}
+
+.deleteBtn::before {
+  // Large trash icon drawn with CSS so it's CLEAR what the button does (no ambiguity)
+  content: '';
+  width: 44rpx;
+  height: 48rpx;
+  position: relative;
+  display: block;
+}
+.deleteBtn::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 42rpx);
+  left: calc(50% - 20rpx);
+  width: 40rpx;
+  height: 34rpx;
+  border: 4rpx solid #FFFFFF;
+  border-radius: 6rpx;
+  box-sizing: border-box;
+}
+.deleteBtn::before {
+  position: absolute;
+  top: calc(50% - 58rpx);
+  left: calc(50% - 26rpx);
+  width: 52rpx;
+  height: 10rpx;
+  background: #FFFFFF;
+  border-radius: 4rpx;
+  z-index: 2;
+}
+
+.deleteText {
+  color: #FFFFFF;              // White on solid red — unmissable
+  font-size: 26rpx;
+  font-weight: 800;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.5rpx;
+  margin-top: 56rpx;           // push text under trash icon
+}
+
+/* ================= Select-mode checkbox ================= */
+.checkBox {
+  width: 40rpx;
+  height: 40rpx;
+  border: 3rpx solid rgba(140, 130, 180, 0.6);
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all $transition-base;
+  background: rgba(255,255,255,0.35);
+}
+
+.wrapper.dark .checkBox {
+  background: rgba(36, 29, 66, 0.5);
+}
+
+.checkBox.checked {
+  background: $color-primary;
+  border-color: $color-primary;
+}
+
+.checkMark {
+  width: 18rpx;
+  height: 10rpx;
+  border-left: 3rpx solid #fff;
+  border-bottom: 3rpx solid #fff;
+  transform: rotate(-45deg);
+  margin-bottom: 4rpx;
+}

@@ -1,0 +1,288 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: $color-bg-page-light;
+  background-attachment: fixed;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+
+  &.dark { background: $color-bg-page-dark; }
+}
+
+/* Title card — stays on top, not part of scrollable area */
+.headerWrap {
+  flex-shrink: 0;
+}
+
+.cardDark {
+  background: $color-bg-card-dark !important;
+}
+
+.scrollArea {
+  flex: 1;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(108, 92, 231, 0.45) transparent;
+
+  &::-webkit-scrollbar {
+    width: 8rpx;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(108, 92, 231, 0.45);
+    border-radius: 999rpx;
+  }
+}
+
+.pad {
+  padding: $spacing-xs $page-padding $spacing-lg;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.bottomSpacer {
+  height: 260rpx;
+  flex-shrink: 0;
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 28rpx 24rpx;
+  background: $color-bg-card-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active { opacity: 0.92; }
+}
+
+.groupDark {
+  background: $color-bg-card-dark;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.3);
+}
+
+.groupIconArea {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.groupTitle {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  @include text-ellipsis;
+}
+
+.chev {
+  width: 14rpx;
+  height: 14rpx;
+  border-top: 3rpx solid #8E87A5;
+  border-right: 3rpx solid #8E87A5;
+  transform: rotate(135deg);
+  flex-shrink: 0;
+  transition: transform $transition-base;
+  margin-bottom: 3rpx;
+}
+
+.chev.chevOpen {
+  transform: rotate(-45deg);
+  margin-bottom: 0;
+  margin-top: 3rpx;
+}
+
+.groupBody {
+  padding-top: 16rpx;
+  padding-left: 8rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.subSection {
+  overflow: hidden;
+}
+
+.subHeader {
+  padding: 22rpx 24rpx;
+  background: $color-bg-card-light;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+}
+
+.subTitle {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  @include text-ellipsis;
+}
+
+.subBody {
+  background: $color-bg-card-light;
+  border-radius: 0 0 $radius-md $radius-md;
+  padding: 4rpx 24rpx 24rpx;
+  margin-top: -8rpx;
+  position: relative;
+  box-shadow: $shadow-card;
+}
+
+.childBodyDark {
+  background: $color-bg-card-dark;
+}
+
+.contentLine {
+  display: block;
+  font-size: 25rpx;
+  line-height: 1.75;
+  font-family: 'Poppins', sans-serif;
+  white-space: pre-wrap;
+  padding: 4rpx 0;
+}
+
+.stepLine {
+  font-weight: 700;
+  padding-top: 14rpx;
+}
+
+.numLine {
+  padding-left: 28rpx;
+  position: relative;
+}
+
+.bulletLine {
+  padding-left: 28rpx;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 6rpx;
+    top: 18rpx;
+    width: 8rpx;
+    height: 8rpx;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.45;
+  }
+}
+
+.subHeaderLine {
+  font-weight: 700;
+  padding-top: 16rpx;
+  color: $color-primary !important;
+}
+
+.footer {
+  padding: 48rpx 0 24rpx;
+  text-align: center;
+}
+
+.footerText {
+  font-size: 22rpx;
+  font-family: 'Poppins', sans-serif;
+}
+
+.bottomSpacer {
+  height: 180rpx;
+}
+
+/* ========= SVG ICONS ========= */
+.svgBook { width: 32rpx; height: 28rpx; position: relative; }
+.svgBook1, .svgBook2 {
+  position: absolute; top: 0; width: 14rpx; height: 24rpx;
+  border: 3rpx solid currentColor; border-radius: 2rpx; box-sizing: border-box;
+}
+.svgBook1 { left: 2rpx; border-right: none; border-radius: 5rpx 0 0 5rpx; }
+.svgBook2 { right: 2rpx; border-left: none; border-radius: 0 5rpx 5rpx 0; }
+
+.svgDevice { width: 32rpx; height: 32rpx; position: relative; }
+.sdBox {
+  width: 26rpx; height: 18rpx; border: 3rpx solid currentColor;
+  border-radius: 5rpx; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+}
+.sdAnt {
+  position: absolute; top: 0; left: 50%; width: 10rpx; height: 16rpx;
+  border: 3rpx solid currentColor; border-bottom: none;
+  border-radius: 6rpx 6rpx 0 0; transform: translateX(-50%); box-sizing: border-box;
+}
+
+.svgCry { width: 28rpx; height: 28rpx; display: flex; align-items: center; justify-content: space-between; padding: 0 2rpx; }
+.scW1, .scW2, .scW3 { border-radius: 3rpx; }
+.scW1 { width: 4rpx; height: 12rpx; }
+.scW2 { width: 4rpx; height: 22rpx; }
+.scW3 { width: 4rpx; height: 16rpx; }
+
+.svgWarn { width: 32rpx; height: 32rpx; position: relative; }
+.swTri {
+  width: 0; height: 0;
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-bottom: 28rpx solid currentColor;
+  position: absolute; top: 2rpx; left: 0;
+}
+.swBang {
+  position: absolute; top: 12rpx; left: 50%; transform: translateX(-50%);
+  color: #fff; font-size: 20rpx; font-weight: 700; line-height: 1; font-family: 'Poppins', sans-serif;
+}
+
+.svgFaq { width: 32rpx; height: 32rpx; position: relative; }
+.sfCirc {
+  width: 28rpx; height: 28rpx; border: 3rpx solid currentColor;
+  border-radius: 50%; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  box-sizing: border-box;
+}
+.sfQ {
+  position: absolute; top: 2rpx; left: 50%; transform: translateX(-50%);
+  font-size: 20rpx; font-weight: 700; line-height: 1.3; font-family: 'Poppins', sans-serif;
+}
+
+.svgContact { width: 32rpx; height: 32rpx; position: relative; display: flex; align-items: center; justify-content: center; }
+.scAt {
+  width: 24rpx; height: 24rpx; border: 3rpx solid currentColor;
+  border-radius: 50%; position: relative; box-sizing: border-box;
+  &::after {
+    content: ''; position: absolute; width: 8rpx; height: 12rpx;
+    border: 3rpx solid currentColor; border-radius: 50%;
+    border-right-color: transparent; box-sizing: border-box;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+}
+
+.svgPrivacy { width: 32rpx; height: 32rpx; position: relative; display: flex; align-items: center; justify-content: center; }
+.spLockTop {
+  width: 14rpx; height: 10rpx; border: 3rpx solid currentColor;
+  border-bottom: none; border-radius: 8rpx 8rpx 0 0;
+  position: absolute; top: 3rpx; left: 50%; transform: translateX(-50%);
+  box-sizing: border-box;
+}
+.spLockBody {
+  position: absolute; bottom: 3rpx; left: 50%; transform: translateX(-50%);
+  width: 20rpx; height: 14rpx; border-radius: 4rpx;
+}

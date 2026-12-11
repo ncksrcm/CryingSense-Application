@@ -1,0 +1,656 @@
+/**
+ * Home page stylesheet — index.module.scss (CSS Modules, scoped to Home only).
+ *
+ *  ═══════════════════  HOME PAGE LAYER STACK (top to bottom)  ═══════════════════
+ *   1. .page               = root full-screen wrapper (flex column, page-slide-fade-in)
+ *   2. .topLogoWrap        = STAGNANT arched gradient logo header (bell button + logo)
+ *   3. .frozenHeader       = STAGNANT zone under logo (hello card → insights → title row)
+ *   4. .detectionsScroll   = ONLY SCROLLABLE AREA — detection cards pass under 1-3
+ *   5. .bottomSpacer       = 180rpx dead-zone so last card clears BottomNav (120rpx) + pad
+ *   (outside this file: BottomNav position:fixed sits on top of bottomSpacer)
+ *
+ *  VISUAL LANGUAGE (per user preferences, see user_profile.md):
+ *   - Glassmorphism (backdrop-filter blur + semi-transparent white + light border)
+ *     for .helloCard, .insightCard, etc.
+ *   - PINKISH-BLUE-PURPLE GRADIENTS $header-gradient-light/dark (single source of
+ *     truth in @/styles/variables.scss) applied to logo header, pills, highlights.
+ *   - Plain TRANSPARENT backgrounds for logo tile + topIconImg tiles (explicitly
+ *     no white square, no border, no shadow — per user direction).
+ *   - Poppins font family on ALL text (also set globally but re-stated here).
+ *   - 4-digit precision on percentages handled in JSX, not here.
+ *
+ *  NOTES ON SCROLLING LAYOUT (why flex + shrink/height:0 instead of a single ScrollView):
+ *    User wants stagnant header with content scrolling BEHIND it. Using Taro ScrollView
+ *    for the whole page would scroll the logo header too. Instead: .page = flex column,
+ *    .topLogoWrap + .frozenHeader = flex-shrink:0 (never collapse), .detectionsScroll =
+ *    flex:1 + height:0 + min-height:0 (classic flex "fill remaining space then scroll"
+ *    trick — height:0 is required on Safari iOS to force a real scroll context, else
+ *    the flex item just grows unbounded and nothing scrolls).
+ */
+@use '@/styles/variables.scss' as *;
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   1. ROOT PAGE WRAPPER + DARK MODE OVERRIDE
+   ────────────────────────────────────────────────────────────────────────────── */
+
+/* Outermost container of Home page. Occupies full viewport, flex column layout
+ * so header sections stay pinned while detection list scrolls in flex:1 area.
+ * page-slide-fade-in = entrance animation (Taro's nav transition).
+ * background-attachment: fixed keeps any gradient/image pinned during scroll. */
+.page {
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;                /* Kill scroll at root level — only detectionsScroll scrolls */
+  background: #FFFFFF;
+  background-attachment: fixed;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+
+  /* :global(.dark-mode) scoped equivalent — parent toggles .dark class; Home
+   * root itself adds `.dark` via classnames(page, darkMode && dark) which
+   * mirrors the global .dark-mode class for this module. */
+  &.dark {
+    background: #1a1822;           /* Near-black purple — easier on OLED eyes at night */
+  }
+}
+
+/* Reusable "dark mode card look" helper. !important because in CSS Modules this
+ * gets combined with light-mode glass classes at render-time, and specificity
+ * wins — !important guarantees override when dark mode flips on.
+ * Used by helloCard + insightCard + detection cards via classnames(..., darkMode && cardDark). */
+.cardDark {
+  background: rgba(36, 29, 66, 0.5) !important;   /* Dark purple glass (50% opacity) */
+  border: 1rpx solid rgba(150, 140, 190, 0.18) !important;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   2. STAGNANT TOP LOGO HEADER (200rpx arched gradient card)
+      Contains: left = logo tile + brand text, right = bell button + badge
+   ────────────────────────────────────────────────────────────────────────────── */
+
+/* Top arched logo header (sticky) — matches the 9-page shared HeaderCard pattern
+ * exactly (arched bottom corners 60rpx, pink-blue-purple gradient, Poppins text).
+ * z-index:10 ensures it paints OVER the scrolling detection cards so they pass
+ * behind visually (content-scrolls-behind stagnant header = user preference). */
+.topLogoWrap {
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;             /* Pin height — never collapse under flex pressure */
+  margin-bottom: $spacing-lg;
+}
+
+/* Arched gradient card itself. 60rpx bottom radius only gives the arched-tab
+ * silhouette. Padding-top 60rpx pushes content below status-bar area (notch phones).
+ * justify-content: space-between = logo row on left, bell on far right. */
+.topLogoCard {
+  width: 100%;
+  height: 200rpx;
+  background: $header-gradient-light;   /* Pink→Blue→Purple gradient (single source) */
+  border-radius: 0 0 60rpx 60rpx;       /* Arched bottom corners only */
+  padding-top: 60rpx;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;       /* logo ← space → bell */
+  position: relative;
+  box-shadow: 0 6rpx 24rpx rgba(96, 125, 241, 0.22);  /* Soft glow under arch */
+  border: 0;
+}
+
+/* Dark-mode variant of the arched header — swap gradient for dark twin. */
+.dark .topLogoCard {
+  background: $header-gradient-dark;
+  box-shadow: 0 6rpx 24rpx rgba(14, 33, 72, 0.45);   /* Deeper shadow for dark */
+}
+
+/* ─── Left side: logo circle + brand text ─── */
+
+/* Flex row for [logoCircle] + [brandTexts column]. gap:20rpx = breathing space.
+ * flex:1 so logo area eats all space between left edge and bell button.
+ * min-width:0 = trust me bro — forces text-ellipsis child to actually truncate
+ * instead of growing the flex item past viewport width. */
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+/* 88rpx circular tile holding the app logo PNG.
+ * CRITICAL (explicit user direction, see project_memory): LOGO MUST have
+ * transparent background — NO white square, NO border, NO shadow.
+ * background: rgba(255,255,255,0) = fully transparent, flex center logoCircleImg. */
+.logoCircle {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  // User logo is TRANSPARENT — blend with header gradient; no white square, border 0 opacity
+  background: rgba(255, 255, 255, 0);   // fully transparent frosted glass (so logo floats ON gradient header)
+  border: 0;                             // border = 0 opacity as requested
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+/* Actual <Image> PNG inside logoCircle. 86% size = small breathing ring so logo
+ * doesn't quite touch the circle's edges. background:transparent = don't paint
+ * a white square behind transparent PNG. */
+.logoCircleImg {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+/* Decorative mini-baby silhouette (not currently wired to Profile avatar —
+ * dead visual ornament, sits right of brand text). Kept for reference if
+ * we later want a live avatar micro-preview in the header. */
+.miniBaby {
+  width: 52rpx;
+  height: 56rpx;
+  position: relative;
+}
+.miniHead {
+  width: 32rpx;
+  height: 32rpx;
+  background: #ffffff00;        /* Fully transparent — matches logo transparency rule */
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.miniBody {
+  width: 44rpx;
+  height: 26rpx;
+  background: #fff;
+  border-radius: 22rpx 22rpx 0 0;    /* Rounded shoulders, flat neck meets head */
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Column: ["CrytingSense" brand, (optional subtitle line)] */
+.logoTexts {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  min-width: 0;             /* Enables text-ellipsis on child if brand wraps */
+}
+
+/* "CryingSense" bold white brand label. text-ellipsis for long names on
+ * narrow devices (e.g. iPhone SE 375w). Poppins 700 = user font preference. */
+.brandText {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  @include text-ellipsis;
+}
+
+/* ─── Right side: bell button + unread-count badge ─── */
+
+/* 80rpx frosted glass circle = button hit-area for navigating to Notification Center.
+ * rgba(255,255,255,0.2) = semi-transparent white overlay on gradient (subtle glass).
+ * position:relative REQUIRED because .bellBadge is position:absolute inside it.
+ * transition + :active scale(0.96) = tactile press-down feedback on tap. */
+.bellArea {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;           /* Anchor for bellBadge positioning */
+  flex-shrink: 0;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.96);
+    background: rgba(255, 255, 255, 0.3);    /* Brighter on press = tactile confirmation */
+  }
+}
+
+/* Bell icon holder — purely CSS-drawn (no SVG image). 36×38rpx; children
+ * bellBody + bellClapper positioned absolutely to assemble the shape. */
+.bellIcon {
+  width: 36rpx;
+  height: 38rpx;
+  position: relative;
+}
+/* Rounded bell dome (top part). 15rpx top-radius rounded corners, 6rpx bottom
+ * — classic notification-bell silhouette. Centered horizontally in bellIcon. */
+.bellBody {
+  width: 30rpx;
+  height: 28rpx;
+  background: #fff;
+  border-radius: 15rpx 15rpx 6rpx 6rpx;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+/* Bell bottom lip / clapper nub. Tapered-bottom small rectangle under the dome. */
+.bellClapper {
+  width: 16rpx;
+  height: 10rpx;
+  background: #fff;
+  border-radius: 0 0 8rpx 8rpx;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* RED UNREAD BADGE — positioned absolute top-right of bellArea (12-o'clock-ish
+ * over bell shoulder). min-width:32rpx (grows if count>9), height:32rpx (circle
+ * when 1 digit, pill when multi-digit). 2rpx $color-primary-light border = halo
+ * so the red badge doesn't bleed into the white bell visually. Count is capped
+ * at "99+" in JSX (Home L415ish). */
+.bellBadge {
+  position: absolute;       /* Anchored inside .bellArea */
+  top: 4rpx;
+  right: 4rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  background: $color-error;        /* Solid red = urgent cry detected */
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid $color-primary-light;    /* Halo so badge pops on white bell */
+  box-sizing: border-box;
+}
+
+/* Badge number text. line-height:1 + Poppins 700 = tight vertically-centered digits. */
+.badgeNum {
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   3. FROZEN HEADER ZONE (stagnant, never scrolls)
+      Contains: helloCard → insightsRow → sectionHeadRow "Recent Activity → See all"
+   ────────────────────────────────────────────────────────────────────────────── */
+
+/* Frozen header — hello + insights + recent title row. NOT scrollable.
+ * flex-shrink:0 = pin this entire zone; don't compress it when detection list
+ * gets long. $page-padding horizontal padding mirrors detectionScroll pad so
+ * the cards visually line up on both left edges. */
+.frozenHeader {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-md $page-padding 0;    /* top = md, sides = page pad, bottom = 0 (sections self-space) */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   4. DETECTIONS SCROLL AREA (ONLY REGION THAT SCROLLS)
+      Cards pass UNDER .topLogoWrap + .frozenHeader as user scrolls up
+   ────────────────────────────────────────────────────────────────────────────── */
+
+/* Detections scroll — ONLY this area scrolls; goes all the way to screen bottom.
+ * THE TRICK (required on mobile Safari):
+ *   flex:1       = fill all remaining vertical space after frozen sections
+ *   height:0     = kill flex "auto-size to content" default (without this,
+ *                  Safari lets the item grow → no scrollbars ever appear)
+ *   min-height:0 = guard against flex minimum-size algorithm derailing it
+ * padding horizontal mirrors frozenHeader so cards align with helloCard edge. */
+.detectionsScroll {
+  flex: 1;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  padding: 0 $page-padding;
+  box-sizing: border-box;
+}
+
+/* Tiny top trim inside scroll — 4rpx so first detection card doesn't bump
+ * directly against sectionHead bottom border (visual breathing). */
+.detectionsPad {
+  padding-top: 4rpx;
+}
+
+/* 180rpx dead-zone AT BOTTOM of scroll content so the LAST DetectionCard
+ * is fully visible above BottomNav (which is 120rpx tall, fixed-position on
+ * top of page root). Extra 60rpx = grace margin so final card isn't flush.
+ * HISTORICAL NOTE: earlier this was 180rpx which was too SHORT on Help/Privacy
+ * pages (user reported last card clipped); those pages bumped to 260rpx. Home
+ * keeps 180rpx because the detection cards have less bottom chrome — still safe. */
+.bottomSpacer {
+  height: 180rpx;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   5. HELLO BABY CARD (glassmorphic greeting row: avatar + "Hi, BabyName!")
+   ────────────────────────────────────────────────────────────────────────────── */
+
+/* Glassmorphic greeting card = avatar left, text right.
+ * backdrop-filter:blur(14rpx) = frosted-glass effect on whatever is behind it
+ * (pinkish home gradient shows through). 0.45 opacity white border = glass edge.
+ * Poppins font on children. */
+.helloCard {
+  background: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(14rpx);
+  -webkit-backdrop-filter: blur(14rpx);   /* Safari / iOS 15 prefix required */
+  border: 1rpx solid rgba(255, 255, 255, 0.45);
+  border-radius: $radius-xl;
+  padding: 24rpx 24rpx;
+  box-shadow: 0 4rpx 18rpx rgba(142, 135, 165, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: $spacing-md;
+  flex-shrink: 0;
+}
+
+/* Circular baby avatar from babyProfile (Profile page picker). 4rpx purple halo
+ * border makes it stand out against glass background. */
+.helloAvatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 4rpx solid $color-primary-soft;
+}
+
+/* Flex column for greeting lines. flex:1 + min-width:0 → text-ellipsis works on baby name. */
+.helloInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* Single line: ["Hi, " + "Baby Alex"] — baseline-aligned so bold name sits on same
+ * x-height as light greeting (no weird jump between weights). */
+.helloLine {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+}
+
+/* "Hi, " / "Good morning, " / dynamic greeting from Home useMemo. 500 weight =
+ * lighter than name, so name is the visual anchor. */
+.helloGreet {
+  font-size: 32rpx;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  flex-shrink: 0;
+}
+
+/* Baby name (700 bold). text-ellipsis for very long custom names like
+ * "Princess Isabella Catherine Elizabeth Alexandra Mary" on narrow SE screen. */
+.helloName {
+  font-size: 32rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  @include text-ellipsis;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   6. SECTION HEADING ROWS (Recent Activity / Insights titles + "See all →")
+   ────────────────────────────────────────────────────────────────────────────── */
+
+/* Simple heading wrapper. margin-bottom spacing handles the gap between heading
+ * row and next sibling card. flex-shrink:0 = stays pinned. */
+.sectionHead {
+  margin-bottom: $spacing-md;
+  flex-shrink: 0;
+}
+
+/* Title + "See all" pair row. justify-content: space-between = title left,
+ * See-all-link far right. */
+.sectionHeadRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+  margin-top: $spacing-md;
+  flex-shrink: 0;
+}
+
+/* Left side label: "Insights" / "Recent Activity". Bold Poppins. */
+.sectionTitle {
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Right side: "See all" text + chevron. click-handler in Home JSX = navigate to History. */
+.seeAll {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+.seeAllText {
+  font-size: 24rpx;
+  color: $color-primary;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+}
+/* CSS-only chevron: top+right borders on a small square, rotated 45° to make a "▸". */
+.seeArrow {
+  width: 12rpx;
+  height: 12rpx;
+  border-top: 3rpx solid $color-primary;
+  border-right: 3rpx solid $color-primary;
+  transform: rotate(45deg);
+  margin-right: 4rpx;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   7. INSIGHTS CARDS ROW (2-column flex: 1:1 = TODAY'S COUNT + TOP NEED)
+      LAYOUT: Each card = flex column
+        [icon + label row] → [centered big number / top class text] → [subtitle]
+   ────────────────────────────────────────────────────────────────────────────── */
+
+/* 2-column flex row for the two insight cards. gap:$spacing-md = visual gutter
+ * between cards (about 24rpx per variable). */
+.insightsRow {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+/* Glassmorphic card (same glass family as helloCard, smaller $radius-lg).
+ * flex:1 inside insightsRow = BOTH cards have EXACT equal width regardless of
+ * content (critical for symmetry).
+ * transition + :active scale(0.98) = press-down hint on tap (future: modal graph). */
+.insightCard {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(14rpx);
+  -webkit-backdrop-filter: blur(14rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.45);
+  border-radius: $radius-lg;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 18rpx rgba(142, 135, 165, 0.1);
+  min-width: 0;                       /* Enables text-ellipsis inside insightSub */
+  transition: all $transition-base;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;                         /* Space between header / result / subtitle */
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Header line INSIDE card: [iconBg (52rpx rounded square)] + [label "Today / Top Need"].
+ * align-items center = vertically middle the icon with the text. */
+.insightRow {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+/* 52rpx rounded-square icon tile. Colorized in JSX via inline-style per card
+ * (left=primary purple, right=accent). flex center the icon inside. */
+.insightIconBg {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─── Left insight card icon: "activity dot" (purple pulse) ─── */
+
+/* Wrapper 26×26 for the pulsing-recording dot inside insightIconBg. */
+.recIcon {
+  width: 26rpx;
+  height: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Purple recording-style dot. 5rpx outer halo via box-shadow inset trick = gives
+ * a "concentric ring" look matching the activity-dot icon language. */
+.recDot {
+  width: 18rpx;
+  height: 18rpx;
+  background: $color-primary;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5rpx rgba(107, 92, 231, 0.2);
+}
+
+/* ─── Right insight card icon: TOP-NEED (trophy + cry-class PNG image) ─── */
+
+/* 26×26 wrapper for the trophy/need icon stack inside insightIconBg. */
+.topIcon {
+  width: 26rpx;
+  height: 26rpx;
+  position: relative;
+}
+
+/* Cry class PNG icon tile. PER USER EXPLICIT DIRECTION (September audit):
+ * MUST be pure transparent background — no white tile, no border, no rounded
+ * corners, no shadow, no padding. Box-sizing:border-box ensures any accidental
+ * border/padding doesn't shift dimensions. */
+.topIconImg {
+  width: 100%;
+  height: 100%;
+  // Provided PNG has TRANSPARENT background — no white tile, no border, no shadow
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+/* CSS-only trophy CUP: 3rpx currentColor border with no bottom (open-bottom cup).
+ * currentColor = inherits from parent (JSX sets .trophyCup style.color to class tint).
+ * 6rpx top-corners rounded, bottom open. */
+.trophyCup {
+  width: 22rpx;
+  height: 14rpx;
+  border: 3rpx solid currentColor;
+  border-bottom: none;
+  border-radius: 6rpx 6rpx 0 0;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+/* Trophy base pedestal = 2:1 rectangle, small radius on top only, solid background
+ * color inherited via inline style. */
+.trophyBase {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16rpx;
+  height: 8rpx;
+  border-radius: 2rpx 2rpx 0 0;
+}
+
+/* Label text next to icon tile: "Today" (left card) / "Top Need" (right card). 26rpx 700 Poppins. */
+.insightLabel {
+  font-size: 26rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Middle band INSIDE card = CENTER-ALIGNED giant result.
+ * padding 8rpx 0 4rpx = visual lift (slightly closer to label than to subtitle). */
+.insightResultRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8rpx 0 4rpx;
+}
+
+/* LEFT CARD: huge 48rpx 800-weight count of today's detections (e.g. "12").
+ * $color-primary purple = matches activity icon + global accent language.
+ * line-height:1 = kill font's built-in descender space so it centers cleanly. */
+.insightCount {
+  font-size: 48rpx;
+  font-weight: 800;
+  font-family: 'Poppins', sans-serif;
+  color: $color-primary;
+  line-height: 1;
+}
+
+/* RIGHT CARD: bold cry-class label (e.g. "Hunger") — size in between count and
+ * subtitle (30rpx). text-align:center + line-height:1 for clean center alignment. */
+.topClassLabel {
+  font-size: 30rpx;
+  font-weight: 800;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1;
+  text-align: center;
+}
+
+/* BOTTOM LINE of card ("crying episodes" / "today's most frequent need").
+ * 22rpx Poppins, center-aligned. text-ellipsis guard against long i18n strings. */
+.insightSub {
+  font-size: 22rpx;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  @include text-ellipsis;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   8. EMPTY STATE (no detections at all)
+      Renders inside detectionScroll if detections.length === 0
+   ────────────────────────────────────────────────────────────────────────────── */
+
+/* 80rpx vertical pad to visually center the "No cries yet" text in the scroll
+ * area's first screenful (no scroll jump to find the copy). */
+.emptyBox {
+  padding: 80rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.emptyText {
+  font-size: 26rpx;
+  font-family: 'Poppins', sans-serif;
+}

@@ -1,0 +1,129 @@
+@use '@/styles/variables.scss' as *;
+
+.bannerWrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9998;
+  padding: 56rpx 24rpx 0;
+  animation: slideDown 0.35s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-120%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.banner {
+  position: relative;
+  background: $color-bg-card-light;
+  border-radius: 20rpx;
+  padding: 24rpx 20rpx 24rpx 24rpx;
+  box-shadow: $shadow-popup;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  overflow: hidden;
+
+  &.dark {
+    background: $color-bg-card-dark;
+  }
+}
+
+.indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rpx;
+}
+
+.iconArea {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 0;
+  background: #FFFFFF;
+}
+
+.banner.dark .iconArea {
+  background: #FFFFFF;
+}
+
+// CLASS PNG: user provided TRANSPARENT-background PNGs. No white tile, no pad.
+.bannerClassIconImg {
+  width: 56rpx;
+  height: 56rpx;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.miniWave {
+  width: 36rpx;
+  height: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rpx;
+
+  .mw1, .mw2, .mw3 {
+    width: 5rpx;
+    background: currentColor;
+    border-radius: 3rpx;
+  }
+  .mw1 { height: 14rpx; }
+  .mw2 { height: 24rpx; }
+  .mw3 { height: 18rpx; }
+}
+
+.textArea {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.ntfTitle {
+  font-size: 28rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+.ntfSub {
+  font-size: 24rpx;
+  font-family: 'Poppins', sans-serif;
+  @include text-ellipsis-multi(1);
+}
+
+.closeBtn {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F2F3F5;
+  flex-shrink: 0;
+}
+
+.dark .closeBtn {
+  background: #2A313C;
+}
+
+.closeX {
+  color: #86909C;
+  font-size: 32rpx;
+  line-height: 1;
+  margin-top: -2rpx;
+}

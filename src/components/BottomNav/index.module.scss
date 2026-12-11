@@ -1,0 +1,291 @@
+@use '@/styles/variables.scss' as *;
+
+.navWrap {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  padding: 0 24rpx 32rpx;
+  pointer-events: none;
+
+  &.dark {
+    .navBar {
+      background: $color-bg-bottom-nav-dark;
+      box-shadow: 0 -4rpx 24rpx rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+.navBar {
+  pointer-events: auto;
+  height: 100rpx;
+  background: $color-bg-bottom-nav-light;
+  border-radius: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 -2rpx 20rpx rgba(0, 0, 0, 0.08);
+  padding: 0 12rpx;
+
+  &.dark {
+    background: $color-bg-bottom-nav-dark;
+    box-shadow: 0 -4rpx 24rpx rgba(0, 0, 0, 0.3);
+  }
+}
+
+.navItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  transition: all $transition-base;
+}
+
+.iconRelative {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconPill {
+  height: 72rpx;
+  padding: 0 28rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-base;
+}
+
+.iconPillActive {
+  background: rgba(22, 93, 255, 0.12);
+}
+
+.navBadge {
+  position: absolute;
+  top: -6rpx;
+  right: -6rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  background: linear-gradient(135deg, #FF4D4F 0%, #FF7A45 100%);
+  box-shadow: 0 4rpx 12rpx rgba(255, 77, 79, 0.35);
+  border: 2rpx solid #fff;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.navBadgeText {
+  font-size: 18rpx;
+  line-height: 1;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.2rpx;
+}
+
+.svgWrap {
+  width: 44rpx;
+  height: 44rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.active {
+    filter: none;
+  }
+}
+
+/* Home Icon */
+.iconHome {
+  width: 44rpx;
+  height: 40rpx;
+  position: relative;
+}
+
+.homeRoof {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 22rpx solid transparent;
+  border-right: 22rpx solid transparent;
+  border-bottom: 16rpx solid #999;
+  transition: border-color $transition-base;
+}
+
+.homeBody {
+  position: absolute;
+  bottom: 0;
+  left: 4rpx;
+  right: 4rpx;
+  height: 24rpx;
+  border: 3rpx solid #999;
+  border-top: none;
+  border-radius: 0 0 6rpx 6rpx;
+  transition: border-color $transition-base;
+  overflow: hidden;
+}
+
+.homeDoor {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12rpx;
+  height: 16rpx;
+  border: 2rpx solid #999;
+  border-bottom: none;
+  border-radius: 4rpx 4rpx 0 0;
+  transition: border-color $transition-base;
+}
+
+.active {
+  .homeRoof { border-bottom-color: $color-primary; }
+  .homeBody { border-color: $color-primary; border-top: none; }
+  .homeDoor { border-color: $color-primary; border-bottom: none; }
+}
+
+/* History Icon */
+.iconHistory {
+  width: 42rpx;
+  height: 42rpx;
+  position: relative;
+}
+
+.histCircle {
+  position: absolute;
+  top: 2rpx;
+  left: 2rpx;
+  width: 36rpx;
+  height: 36rpx;
+  border: 3rpx solid #999;
+  border-radius: 50%;
+  transition: border-color $transition-base;
+}
+
+.histHand {
+  position: absolute;
+  top: 22rpx;
+  left: 22rpx;
+  width: 14rpx;
+  height: 3rpx;
+  background: #999;
+  transform-origin: 0 50%;
+  transition: background-color $transition-base;
+  border-radius: 2rpx;
+}
+
+.histArrow {
+  position: absolute;
+  top: 4rpx;
+  right: 0;
+  width: 12rpx;
+  height: 12rpx;
+  border-top: 3rpx solid #999;
+  border-right: 3rpx solid #999;
+  transform: rotate(45deg);
+  border-radius: 2rpx;
+  transition: border-color $transition-base;
+}
+
+.active {
+  .histCircle { border-color: $color-primary; }
+  .histHand { background: $color-primary; }
+  .histArrow { border-color: $color-primary; }
+}
+
+/* Settings Icon */
+.iconSettings {
+  width: 44rpx;
+  height: 44rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.setCircle {
+  position: absolute;
+  width: 28rpx;
+  height: 28rpx;
+  border: 3rpx solid #999;
+  border-radius: 50%;
+  transition: border-color $transition-base;
+}
+
+.setHole {
+  position: absolute;
+  width: 10rpx;
+  height: 10rpx;
+  background: #999;
+  border-radius: 50%;
+  transition: background-color $transition-base;
+}
+
+.setGear1, .setGear2, .setGear3, .setGear4, .setGear5, .setGear6 {
+  position: absolute;
+  width: 6rpx;
+  height: 6rpx;
+  background: #999;
+  border-radius: 1.5rpx;
+  transition: background-color $transition-base;
+}
+
+.setGear1 { top: 2rpx; left: 50%; transform: translateX(-50%); }
+.setGear2 { bottom: 2rpx; left: 50%; transform: translateX(-50%); }
+.setGear3 { left: 2rpx; top: 50%; transform: translateY(-50%); }
+.setGear4 { right: 2rpx; top: 50%; transform: translateY(-50%); }
+.setGear5 { top: 8rpx; left: 8rpx; transform: rotate(-45deg); }
+.setGear6 { top: 8rpx; right: 8rpx; transform: rotate(45deg); }
+
+.active {
+  .setCircle { border-color: $color-primary; }
+  .setHole { background: $color-primary; }
+  .setGear1, .setGear2, .setGear3, .setGear4, .setGear5, .setGear6 { background: $color-primary; }
+}
+
+/* Profile Icon */
+.iconProfile {
+  width: 44rpx;
+  height: 44rpx;
+  position: relative;
+}
+
+.proHead {
+  position: absolute;
+  top: 2rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20rpx;
+  height: 20rpx;
+  border: 3rpx solid #999;
+  border-radius: 50%;
+  transition: border-color $transition-base;
+}
+
+.proBody {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34rpx;
+  height: 18rpx;
+  border: 3rpx solid #999;
+  border-bottom: none;
+  border-radius: 20rpx 20rpx 0 0;
+  transition: border-color $transition-base;
+}
+
+.active {
+  .proHead { border-color: $color-primary; }
+  .proBody { border-color: $color-primary; border-bottom: none; }
+}

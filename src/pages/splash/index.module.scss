@@ -1,0 +1,173 @@
+@use '@/styles/variables.scss' as *;
+
+.splash {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  background: $header-gradient-light;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.dark {
+    background: $header-gradient-dark;
+  }
+}
+
+.bgCircle1, .bgCircle2, .bgCircle3 {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.14;
+  background: #fff;
+}
+
+.bgCircle1 {
+  width: 600rpx;
+  height: 600rpx;
+  top: -150rpx;
+  right: -150rpx;
+  animation: float1 6s ease-in-out infinite;
+}
+
+.bgCircle2 {
+  width: 400rpx;
+  height: 400rpx;
+  bottom: -100rpx;
+  left: -100rpx;
+  animation: float2 8s ease-in-out infinite;
+}
+
+.bgCircle3 {
+  width: 200rpx;
+  height: 200rpx;
+  top: 30%;
+  left: 15%;
+  animation: float3 5s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-30rpx, 30rpx); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30rpx, -30rpx); }
+}
+@keyframes float3 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.logoWrap {
+  // Start: positioned absolutely to page center using explicit calc offsets
+  // so phase 2 and phase 3 can interpolate transforms on the SAME basis
+  // (keeps shrink step centered, then moves diagonally in a straight path)
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 280rpx;
+  height: 280rpx;
+  // Initial: perfectly centered, full size
+  transform: translate(calc(50vw - 140rpx), calc(50vh - 140rpx)) scale(1);
+  transform-origin: center center;
+  transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.7s ease;
+  z-index: 2;
+}
+
+.logoShrink {
+  // Phase 2 (t=2s → end, duration ~2.4s):
+  // USER REQUEST (Sep 6): logo ONLY shrinks in place — NO diagonal travel to
+  // top-left whatsoever. Translation stays locked to exact center (same calc
+  // offsets as .logoWrap initial). Scale 1 → 0.38 (a touch bigger than the
+  // old 0.315 since we don't need travel head-room). cubic-bezier = graceful
+  // ease-out so shrink feels polished.
+  transform: translate(calc(50vw - 140rpx), calc(50vh - 140rpx)) scale(0.38);
+  transition-duration: 2.4s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* .logoMove class kept for backward-compatibility (referenced in type union / lint
+ * exclusion lists) but is NO LONGER triggered — user asked for shrink-only.
+ * Values preserved so any accidental future hookup still works but are officially
+ * deprecated.
+ * OLD DOCS (pre-Sep-6 request): Phase 3 diagonal travel to top-left resting place. */
+.logoMove {
+  transform: translate(-56rpx, 40rpx) scale(0.315);
+  transition-duration: 1.6s;
+  opacity: 0.999;
+}
+
+.logoFadeOut {
+  opacity: 0;
+}
+
+.logoCard {
+  width: 280rpx;
+  height: 280rpx;
+  background: transparent;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  box-shadow: none;
+}
+
+.logoImg {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.logoIcon {
+  width: 200rpx;
+  height: 200rpx;
+  background: #fff;
+  border-radius: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+
+.babyIcon {
+  width: 130rpx;
+  height: 140rpx;
+  position: relative;
+}
+
+.babyHead {
+  width: 80rpx;
+  height: 80rpx;
+  background: $color-primary;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    width: 10rpx;
+    height: 10rpx;
+    background: #fff;
+    border-radius: 50%;
+    top: 32rpx;
+  }
+  &::before { left: 20rpx; }
+  &::after { right: 20rpx; }
+}
+
+.babyBody {
+  width: 110rpx;
+  height: 60rpx;
+  background: $color-primary;
+  border-radius: 55rpx 55rpx 0 0;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}

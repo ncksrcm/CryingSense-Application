@@ -1,0 +1,35 @@
+@use '@/styles/variables.scss' as *;
+
+.wrap {
+  width: 96rpx;
+  height: 56rpx;
+  border-radius: 28rpx;
+  background: #E5E6EB;
+  position: relative;
+  padding: 4rpx;
+  box-sizing: border-box;
+  transition: background-color $transition-base;
+  flex-shrink: 0;
+
+  &.on {
+    background: $color-primary;
+  }
+
+  &.disabled {
+    opacity: 0.5;
+  }
+}
+
+.thumb {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.15);
+  transition: transform $transition-base;
+  transform: translateX(0);
+
+  &.thumbOn {
+    transform: translateX(40rpx);
+  }
+}

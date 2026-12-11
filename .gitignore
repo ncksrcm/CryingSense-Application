@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist_weapp/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Android build files
+android/.gradle/
+android/**/build/
+android/local.properties
+android/.idea/
+android/.cxx/
+android/.externalNativeBuild/
+
+# IDE and operating system files
+.idea/
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local caches and deployment metadata
+.pai/
+.swc/
+.taro_home/
+.vercel/

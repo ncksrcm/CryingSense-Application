@@ -1,0 +1,329 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page-light;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+
+  &.dark { background: $color-bg-page-dark; }
+}
+
+.scrollArea {
+  flex: 1;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+}
+
+.pad {
+  padding: 0 $page-padding $spacing-lg;
+}
+
+.cardDark {
+  background: $color-bg-card-dark !important;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.2) !important;
+
+  .divider { background: #2A313C; }
+}
+
+.groupTitle {
+  font-size: 26rpx;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1rpx;
+  font-family: 'Poppins', sans-serif;
+  margin: $spacing-md $spacing-sm $spacing-md;
+}
+
+.secondGroup {
+  margin-top: $spacing-xl;
+}
+
+.groupCard {
+  background: $color-bg-card-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+}
+
+.row, .linkRow {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  gap: 20rpx;
+  transition: background-color $transition-fast;
+
+  &:active { background: rgba(0, 0, 0, 0.03); }
+}
+
+.rowIcon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.rowLabel {
+  font-size: 28rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  @include text-ellipsis;
+}
+
+.rowSub {
+  font-size: 22rpx;
+  font-family: 'Poppins', sans-serif;
+  @include text-ellipsis-multi(1);
+}
+
+.divider {
+  height: 2rpx;
+  background: #F2F3F5;
+  margin-left: 116rpx;
+}
+
+.chevron {
+  width: 16rpx;
+  height: 16rpx;
+  border-top: 3rpx solid #C9CDD4;
+  border-right: 3rpx solid #C9CDD4;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  margin-right: 8rpx;
+}
+
+.chev {
+  width: 14rpx;
+  height: 14rpx;
+  border-top: 3rpx solid #8E87A5;
+  border-right: 3rpx solid #8E87A5;
+  transform: rotate(135deg);
+  flex-shrink: 0;
+  transition: transform $transition-base;
+  margin-bottom: 3rpx;
+}
+
+.chev.chevOpen {
+  transform: rotate(-45deg);
+  margin-bottom: 0;
+  margin-top: 3rpx;
+}
+
+.privacyBody {
+  padding: 0 24rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.privacySub {
+  overflow: hidden;
+  border-radius: $radius-md;
+  background: rgba(110, 113, 145, 0.08);
+}
+
+.privacyHead {
+  padding: 18rpx 22rpx;
+}
+
+.privacyTitle {
+  display: block;
+  font-size: 25rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+.privacyContent {
+  padding: 0 22rpx 20rpx;
+}
+
+.privacyLine {
+  display: block;
+  font-size: 24rpx;
+  line-height: 1.75;
+  font-family: 'Poppins', sans-serif;
+  white-space: pre-wrap;
+}
+
+/* Icon styles */
+.icBell {
+  width: 36rpx;
+  height: 38rpx;
+  position: relative;
+}
+
+.icbBody {
+  width: 28rpx;
+  height: 26rpx;
+  background: $color-primary;
+  border-radius: 14rpx 14rpx 6rpx 6rpx;
+  position: absolute;
+  top: 2rpx;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.icbClapper {
+  width: 14rpx;
+  height: 10rpx;
+  background: $color-primary;
+  border-radius: 0 0 7rpx 7rpx;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.icSound {
+  width: 36rpx;
+  height: 32rpx;
+  position: relative;
+}
+
+.icsHorn {
+  width: 18rpx;
+  height: 20rpx;
+  background: $color-warning;
+  border-radius: 4rpx 16rpx 16rpx 4rpx;
+  position: absolute;
+  left: 0;
+  top: 6rpx;
+}
+
+.icsWave1, .icsWave2 {
+  position: absolute;
+  right: 0;
+  border: 3rpx solid $color-warning;
+  border-left: none;
+  border-radius: 0 14rpx 14rpx 0;
+  box-sizing: border-box;
+}
+
+.icsWave1 {
+  top: 8rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 0 10rpx 10rpx 0;
+}
+
+.icsWave2 {
+  top: 4rpx;
+  right: 6rpx;
+  width: 20rpx;
+  height: 24rpx;
+  opacity: 0.6;
+}
+
+.icDark {
+  width: 36rpx;
+  height: 36rpx;
+  position: relative;
+}
+
+.icdMoon {
+  width: 30rpx;
+  height: 30rpx;
+  background: $color-primary;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -8rpx;
+    right: -6rpx;
+    width: 24rpx;
+    height: 24rpx;
+    background: rgba(114, 46, 209, 0.12);
+    border-radius: 50%;
+  }
+}
+
+.icHelp {
+  width: 36rpx;
+  height: 36rpx;
+  position: relative;
+}
+
+.ichCircle {
+  width: 32rpx;
+  height: 32rpx;
+  border: 3rpx solid $color-success;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ichQ {
+  position: absolute;
+  top: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  color: $color-success;
+  font-size: 22rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+.icShield {
+  width: 38rpx;
+  height: 40rpx;
+  position: relative;
+}
+
+.icShieldTop {
+  width: 30rpx;
+  height: 12rpx;
+  background: $color-error;
+  border-radius: 15rpx 15rpx 0 0;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.icShieldBody {
+  width: 28rpx;
+  height: 24rpx;
+  background: $color-error;
+  border-radius: 0 0 14rpx 14rpx;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.appInfo {
+  padding: 64rpx 0 32rpx;
+  text-align: center;
+}
+
+.version {
+  font-size: 24rpx;
+  font-family: 'Poppins', sans-serif;
+}
+
+.bottomSpacer {
+  height: 180rpx;
+}

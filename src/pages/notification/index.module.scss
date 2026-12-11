@@ -1,0 +1,336 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page-light;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+
+  &.dark { background: $color-bg-page-dark; }
+}
+
+.selectActions {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.selectActionText {
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  opacity: 0.95;
+}
+
+.readAllBtn {
+  padding: 10rpx 20rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 32rpx;
+}
+
+.readAllText {
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+}
+
+// Header trash icon button (ALWAYS VISIBLE — discoverability)
+.deleteIconButton {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  position: relative;
+  transition: background 200ms ease;
+}
+
+.deleteIconButton .dibLid {
+  position: absolute;
+  top: 14rpx;
+  left: 18rpx;
+  right: 18rpx;
+  height: 4rpx;
+  background: #fff;
+  border-radius: 3rpx;
+}
+
+.deleteIconButton .dibCan {
+  position: absolute;
+  top: 21rpx;
+  left: 16rpx;
+  right: 16rpx;
+  bottom: 14rpx;
+  border: 3.5rpx solid #fff;
+  border-top: none;
+  border-radius: 0 0 5rpx 5rpx;
+}
+
+.deleteIconButton .dibCan::before,
+.deleteIconButton .dibCan::after {
+  content: '';
+  position: absolute;
+  top: 4rpx;
+  bottom: 4rpx;
+  width: 3rpx;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 2rpx;
+}
+.deleteIconButton .dibCan::before { left: 34%; }
+.deleteIconButton .dibCan::after  { left: 63%; }
+
+.deleteIconButton.dibHighlight {
+  background: #F53F3F;
+  box-shadow: 0 4rpx 14rpx rgba(245, 63, 63, 0.42);
+}
+
+.selectBar {
+  margin: 0 $page-padding $spacing-md;
+  padding: 20rpx 24rpx;
+  background: $color-primary-soft;
+  border: 2rpx solid rgba(22, 93, 255, 0.2);
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.selectCount {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: $color-primary;
+  font-family: 'Poppins', sans-serif;
+}
+
+.deleteBtn {
+  @include button-reset;
+  height: 64rpx;
+  padding: 0 24rpx;
+  background: $color-error;
+  color: #fff;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-family: 'Poppins', sans-serif;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.deleteIcon {
+  width: 24rpx;
+  height: 26rpx;
+  border: 3rpx solid #fff;
+  border-top: none;
+  border-radius: 0 0 4rpx 4rpx;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -8rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20rpx;
+    height: 5rpx;
+    background: #fff;
+    border-radius: 2rpx;
+  }
+}
+
+.deleteBtnText {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.scrollArea {
+  flex: 1;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+}
+
+.pad {
+  padding: 0 $page-padding $spacing-lg;
+}
+
+.cardWrap {
+  position: relative;
+  margin-bottom: $spacing-md;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+.deleteSwipe {
+  background: #F53F3F;          // FULL RED visible trash
+  width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  flex-shrink: 0;
+  transition: width $transition-base;
+  position: relative;
+  &::before {
+    // Lid bar
+    content: '';
+    position: absolute;
+    top: calc(50% - 28rpx);
+    left: calc(50% - 22rpx);
+    width: 44rpx;
+    height: 8rpx;
+    background: #fff;
+    border-radius: 4rpx;
+  }
+  &::after {
+    // Can body
+    content: '';
+    position: absolute;
+    top: calc(50% - 16rpx);
+    left: calc(50% - 20rpx);
+    width: 40rpx;
+    height: 34rpx;
+    border: 4rpx solid #fff;
+    border-top: 0;
+    border-radius: 0 0 6rpx 6rpx;
+    box-sizing: border-box;
+  }
+}
+
+.deleteSwipeText {
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 800;
+  font-family: 'Poppins', sans-serif;
+  white-space: nowrap;
+  letter-spacing: 0.5rpx;
+  margin-top: 72rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.cardShift {
+  flex: 1;
+  min-width: 0;
+  transition: transform $transition-base;
+  margin-bottom: 0 !important;
+}
+
+.cardShift.shifted {
+  transform: translateX(-180rpx);   // MUST match deleteSwipe inline width = 180. Previously MISSING; card never moved.
+}
+
+.emptyBox {
+  padding: 160rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.emptyBell {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: rgba(22, 93, 255, 0.1);
+  position: relative;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ebBody {
+  width: 60rpx;
+  height: 56rpx;
+  background: $color-primary;
+  border-radius: 30rpx 30rpx 12rpx 12rpx;
+  position: absolute;
+  top: 44rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.5;
+}
+
+.ebClapper {
+  width: 32rpx;
+  height: 20rpx;
+  background: $color-primary;
+  border-radius: 0 0 16rpx 16rpx;
+  position: absolute;
+  bottom: 40rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.5;
+}
+
+.ebSlash {
+  position: absolute;
+  top: 40rpx;
+  left: 40rpx;
+  width: 100rpx;
+  height: 6rpx;
+  background: $color-error;
+  border-radius: 3rpx;
+  transform: rotate(30deg);
+}
+
+.emptyTitle {
+  font-size: 32rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+.emptySub {
+  font-size: 26rpx;
+  font-family: 'Poppins', sans-serif;
+}
+
+.bottomSpacer {
+  height: 180rpx;
+}
+
+// ============ HINT ROW ============
+.helpHintRow {
+  margin: 0 $page-padding $spacing-sm;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 14rpx 20rpx;
+  background: rgba(33, 150, 243, 0.1);
+  border: 1rpx solid rgba(33, 150, 243, 0.25);
+  border-radius: 14rpx;
+}
+.hintDot {
+  width: 10rpx; height: 10rpx; border-radius: 50%; flex-shrink: 0;
+  background: #2196F3;
+  box-shadow: 0 0 0 5rpx rgba(33, 150, 243, 0.15);
+}
+.helpHintText {
+  flex: 1; min-width: 0;
+  font-size: 22rpx;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #144272;
+  font-family: 'Poppins', sans-serif;
+}
+.page.dark .helpHintRow {
+  background: rgba(44, 116, 179, 0.18);
+  border-color: rgba(44, 116, 179, 0.4);
+}
+.page.dark .helpHintText { color: #A0E9FF; }
+.page.dark .hintDot { background: #89CFF3; box-shadow: 0 0 0 5rpx rgba(137, 207, 243, 0.18); }

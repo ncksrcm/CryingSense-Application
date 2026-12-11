@@ -1,0 +1,137 @@
+@use '@/styles/compat.scss';
+@use '@/styles/variables.scss' as *;
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecnFHGPc.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('https://fonts.gstatic.com/s/poppins/v20/pxiByp8kv8JHgFVrLGT9Z1xlFd2JQEk.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('https://fonts.gstatic.com/s/poppins/v20/pxiByp8kv8JHgFVrLEj6Z1xlFd2JQEk.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('https://fonts.gstatic.com/s/poppins/v20/pxiByp8kv8JHgFVrLCz7Z1xlFd2JQEk.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+page {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', sans-serif;
+  font-size: $font-size-md;
+  line-height: $line-height-normal;
+  color: $color-text-primary-light;
+  background: #FFFFFF;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+page.dark-mode {
+  color: $color-text-primary-dark;
+  background: #1a1822;
+}
+
+:root {
+  --color-primary: #{$color-primary};
+  --color-primary-light: #{$color-primary-light};
+  --color-primary-soft: #{$color-primary-soft};
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-error: #{$color-error};
+  --color-danger: #{$color-danger};
+  --color-danger-light: #{$color-danger-light};
+  --color-matte-1: #{$blue-neutral-1};
+  --color-matte-2: #{$blue-neutral-2};
+  --color-matte-bg: #{$blue-muted-bg};
+  --color-bg-page: #FFFFFF;
+  --color-bg-card: #{$color-bg-card-light};
+  --color-bg-hover: #{$color-bg-hover-light};
+  --color-bg-bottom-nav: #{$color-bg-bottom-nav-light};
+  --color-text-primary: #{$color-text-primary-light};
+  --color-text-secondary: #{$color-text-secondary-light};
+  --color-text-tertiary: #{$color-text-tertiary-light};
+  --color-border: #{$color-border-light};
+  --color-divider: #{$color-divider-light};
+  --header-gradient: #{$header-gradient-light};
+  --header-gradient-td: #{$header-gradient-light-topdown};
+}
+
+page.dark-mode {
+  --color-bg-page: #1a1822;
+  --color-bg-card: #{$color-bg-card-dark};
+  --color-bg-hover: #{$color-bg-hover-dark};
+  --color-bg-bottom-nav: #{$color-bg-bottom-nav-dark};
+  --color-text-primary: #{$color-text-primary-dark};
+  --color-text-secondary: #{$color-text-secondary-dark};
+  --color-text-tertiary: #{$color-text-tertiary-dark};
+  --color-border: #{$color-border-dark};
+  --color-divider: #{$color-divider-dark};
+  --header-gradient: #{$header-gradient-dark};
+  --header-gradient-td: #{$header-gradient-dark-topdown};
+}
+
+/* =======================================
+   PAGE TRANSITION — DIRECT, NO WHITE GAP, ZERO DELAY
+   USER FINAL REQUEST (Sep 6):
+     "directly move to another screen not a white screen gap and NO DELAY at all"
+   → All page entrances render INSTANTLY. No opacity fade, no translate, 0s
+     duration, no animation-timing function. This is the only way to
+     guarantee zero white-flash / zero perceived lag on both Android
+     System-WebView inside the Capacitor APK and on browsers. Splash →
+     Home is still handled separately by Splash's own wrapper (logo
+     shrink-out), but once inside the app, every BottomNav tab / link
+     / redirect / navigate renders the next page in ONE FRAME.
+   ======================================= */
+
+@keyframes page-slide-fade-in {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes page-slide-fade-out {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.page-animate-in {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.page-animate-out {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}

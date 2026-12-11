@@ -1,0 +1,460 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: #ffffff;
+  background-attachment: fixed;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+
+  &.dark {
+    background: #1a1822;
+  }
+}
+
+/* ====== Static zone (search + filters + select bar) ====== */
+.staticSection {
+  flex-shrink: 0;
+  padding: 0 $page-padding $spacing-sm;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Search */
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 16rpx 20rpx;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1rpx solid rgba(255, 255, 255, 0.45);
+  border-radius: 999rpx;
+  backdrop-filter: blur(14rpx);
+  -webkit-backdrop-filter: blur(14rpx);
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+}
+
+.searchDark {
+  background: rgba(36, 29, 66, 0.5);
+  border: 1rpx solid rgba(150, 140, 190, 0.18);
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.3);
+}
+
+.searchIconWrap {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.searchIcon {
+  position: relative;
+  width: 22rpx;
+  height: 22rpx;
+  border: 3rpx solid #8E87A5;
+  border-radius: 50%;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: -6rpx;
+    bottom: -4rpx;
+    width: 12rpx;
+    height: 3rpx;
+    background: #8E87A5;
+    transform: rotate(45deg);
+    transform-origin: left center;
+    border-radius: 2rpx;
+  }
+}
+
+.searchInput {
+  flex: 1;
+  height: 48rpx;
+  font-size: 26rpx;
+  color: $color-text-light;
+  font-family: 'Poppins', sans-serif;
+  line-height: 48rpx;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.searchDark .searchInput {
+  color: #F3F0FF;
+}
+
+.searchClear {
+  width: 36rpx;
+  height: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.clearX {
+  font-size: 32rpx;
+  color: #8E87A5;
+  line-height: 1;
+  font-weight: 400;
+}
+
+/* Filters row */
+.filterRow {
+  display: flex;
+  gap: 16rpx;
+  justify-content: center;
+  margin-bottom: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+.filterPill {
+  padding: 14rpx 28rpx;
+  border-radius: 999rpx;
+  background: rgba(255,255,255,0.4);
+  border: 1rpx solid rgba(255,255,255,0.5);
+  transition: all $transition-base;
+
+  &:active { transform: scale(0.97); }
+}
+
+.pillDark {
+  background: rgba(36, 29, 66, 0.5);
+  border: 1rpx solid rgba(150, 140, 190, 0.18);
+}
+
+.filterActive {
+  background: $color-primary;
+  border-color: $color-primary;
+  box-shadow: 0 6rpx 16rpx rgba(107, 92, 231, 0.28);
+}
+
+.filterActiveDark {
+  background: $color-primary;
+  border-color: $color-primary;
+}
+
+.filterText {
+  font-size: 24rpx;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  white-space: nowrap;
+}
+
+/* Select-mode actions in header */
+.selectActions {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.selectActionText {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+}
+
+.deleteIconButton {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background 200ms ease;
+
+  // Lid (horizontal bar + handle)
+  .dibLid, &::before {
+    content: '';
+    position: absolute;
+    top: 16rpx;
+    left: 12rpx;
+    right: 12rpx;
+    height: 5rpx;
+    background: #fff;
+    border-radius: 3rpx;
+  }
+  .dibLid { top: 14rpx; height: 4rpx; left: 18rpx; right: 18rpx; } // narrower top handle
+
+  // Can body (white trash outline)
+  .dibCan {
+    position: absolute;
+    top: 21rpx;
+    left: 16rpx;
+    right: 16rpx;
+    bottom: 14rpx;
+    border: 3.5rpx solid #fff;
+    border-top: none;
+    border-radius: 0 0 5rpx 5rpx;
+  }
+  .dibCan::before, .dibCan::after {
+    content: '';
+    position: absolute;
+    top: 4rpx;
+    bottom: 4rpx;
+    width: 3rpx;
+    background: rgba(255,255,255,0.7);
+    border-radius: 2rpx;
+  }
+  .dibCan::before { left: 34%; }
+  .dibCan::after  { left: 63%; }
+}
+
+.deleteIconButton.dibHighlight {
+  background: #F53F3F;     // Solid RED when select mode active — delete IS the context
+  box-shadow: 0 4rpx 14rpx rgba(245, 63, 63, 0.42);
+}
+
+/* Select bar below filters */
+.selectBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 14rpx 20rpx;
+  background: rgba(107, 92, 231, 0.12);
+  border: 1rpx solid rgba(107, 92, 231, 0.2);
+  border-radius: $radius-md;
+}
+
+.selectCount {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: $color-primary;
+  font-family: 'Poppins', sans-serif;
+}
+
+.deleteBtnBar {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 24rpx;
+  background: #F53F3F;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 700;
+  border-radius: $radius-md;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.3;
+}
+
+.deleteBarIcon {
+  width: 20rpx;
+  height: 22rpx;
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 1rpx; right: 1rpx;
+    height: 3rpx;
+    background: #fff;
+    border-radius: 2rpx;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    top: 4rpx; left: 2rpx; right: 2rpx; bottom: 0;
+    border-left: 2.5rpx solid #fff;
+    border-right: 2.5rpx solid #fff;
+    border-bottom: 2.5rpx solid #fff;
+    border-radius: 0 0 3rpx 3rpx;
+  }
+}
+
+.deleteBtnText {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ====== Scrollable zone ====== */
+.scrollArea {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.scrollInner {
+  width: 100%;
+  height: 100%;
+  padding: 0 $page-padding;
+  box-sizing: border-box;
+}
+
+.resultsPad {
+  padding-top: $spacing-xs;
+}
+
+.bottomSpacer {
+  height: 180rpx;
+}
+
+/* ====== Swipe detection cards wrapper ====== */
+.cardWrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 8rpx;
+}
+
+.deleteSwipe {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 8rpx;
+  background: #F53F3F;         // FULL RED, not faded alpha variant — user: "make delete seen"
+  border-radius: 0 $radius-lg $radius-lg 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  overflow: hidden;
+  transition: width $transition-base;
+  box-shadow: inset 4rpx 0 10rpx rgba(0,0,0,0.1);
+  &::before {
+    // CSS trash icon
+    content: '';
+    position: absolute;
+    top: calc(50% - 30rpx);
+    left: calc(50% - 22rpx);
+    width: 44rpx;
+    height: 8rpx;
+    background: #fff;
+    border-radius: 4rpx;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 18rpx);
+    left: calc(50% - 20rpx);
+    width: 40rpx;
+    height: 34rpx;
+    border: 4rpx solid #fff;
+    border-top: 0;
+    border-radius: 0 0 6rpx 6rpx;
+    box-sizing: border-box;
+  }
+}
+
+.deleteSwipeText {
+  color: #FFFFFF;            // WHITE text on red — unmissable contrast
+  font-weight: 800;
+  font-size: 28rpx;
+  padding-right: 0;
+  padding-left: 0;
+  margin-top: 64rpx;          // push text under the trash icon
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.6rpx;
+  text-align: center;
+  z-index: 2;
+  position: relative;
+}
+
+.cardShift {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  transition: transform $transition-fast;
+}
+
+.cardShift.shifted {
+  transform: translateX(-180rpx);  // swipe matches new 180rpx delete area
+}
+
+// ========== HINT ROW — How to delete (DISCOVERABILITY) ==========
+.helpHintRow {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 14rpx 20rpx;
+  margin: 6rpx 0 4rpx;
+  background: rgba(33, 150, 243, 0.1);
+  border: 1rpx solid rgba(33, 150, 243, 0.25);
+  border-radius: 14rpx;
+}
+.hintDot {
+  width: 10rpx; height: 10rpx; border-radius: 50%; flex-shrink: 0;
+  background: #2196F3;
+  box-shadow: 0 0 0 5rpx rgba(33, 150, 243, 0.15);
+}
+.helpHintText {
+  flex: 1; min-width: 0;
+  font-size: 22rpx;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #144272;
+  font-family: 'Poppins', sans-serif;
+}
+.page.dark .helpHintRow {
+  background: rgba(44, 116, 179, 0.18);
+  border-color: rgba(44, 116, 179, 0.4);
+}
+.page.dark .helpHintText { color: #A0E9FF; }
+.page.dark .hintDot { background: #89CFF3; box-shadow: 0 0 0 5rpx rgba(137, 207, 243, 0.18); }
+
+/* ====== Empty state ====== */
+.emptyBox {
+  padding: 120rpx 0 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.emptyIcon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 32rpx;
+  background: rgba(110, 113, 145, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10rpx;
+}
+
+.emptyLines {
+  width: 50rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.emptyL1, .emptyL2, .emptyL3 {
+  width: 10rpx;
+  background: #8E87A5;
+  border-radius: 4rpx;
+}
+.emptyL1 { height: 30rpx; }
+.emptyL2 { height: 50rpx; }
+.emptyL3 { height: 38rpx; }
+
+.emptyTitle {
+  font-size: 30rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+.emptySub {
+  font-size: 24rpx;
+  font-family: 'Poppins', sans-serif;
+}

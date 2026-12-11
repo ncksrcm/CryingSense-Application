@@ -1,0 +1,136 @@
+@use '@/styles/variables.scss' as *;
+
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modalWrap {
+  width: 100%;
+  max-width: 680rpx;
+  animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal {
+  background: $color-bg-card-light;
+  border-radius: 28rpx;
+  padding: 36rpx 32rpx 40rpx;
+  box-shadow: $shadow-popup;
+
+  &.dark {
+    background: $color-bg-card-dark;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: $color-primary;
+  font-family: 'Poppins', sans-serif;
+}
+
+.closeBtn {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: #F2F3F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark .closeBtn {
+  background: #2A313C;
+}
+
+.closeX {
+  color: #86909C;
+  font-size: 36rpx;
+  line-height: 1;
+  margin-top: -2rpx;
+}
+
+.chartArea {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 16rpx 8rpx 0;
+  height: 400rpx;
+  gap: 12rpx;
+}
+
+.barColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.barLabelTop {
+  font-size: 24rpx;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 12rpx;
+  min-height: 30rpx;
+}
+
+.barTrack {
+  flex: 1;
+  width: 100%;
+  max-width: 70rpx;
+  background: #F2F3F5;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  min-height: 10rpx;
+}
+
+.dark .barTrack {
+  background: #2A313C;
+}
+
+.barFill {
+  width: 100%;
+  border-radius: 12rpx;
+  min-height: 8rpx;
+  transition: height 0.6s ease;
+}
+
+.barLabelBottom {
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  @include text-ellipsis;
+  max-width: 100%;
+  text-align: center;
+}
